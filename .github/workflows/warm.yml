@@ -1,0 +1,15 @@
+name: warm
+on:
+  schedule:
+    # 07:00-21:55 UTC = 09:00-23:55 Egypt time, every 5 minutes.
+    # Render's free plan sleeps after 15 idle minutes; this keeps Jadwal awake
+    # during the hours people actually read email, without paying for 24/7
+    # instance hours that would starve the other free services.
+    - cron: "*/5 7-21 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping jadwal
+        run: curl -fsS --max-time 90 https://jadwal-pnqh.onrender.com/healthz
